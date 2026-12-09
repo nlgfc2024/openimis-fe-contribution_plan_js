@@ -15,6 +15,8 @@ export const CONTAINS_LOOKUP = "Icontains"
 export const EMPTY_PERIODICITY_VALUE = 0
 export const MIN_PERIODICITY_VALUE = 1
 export const MAX_PERIODICITY_VALUE = 12
+// Payment plans no longer ask for a periodicity; the backend still requires one.
+export const DEFAULT_PAYMENT_PLAN_PERIODICITY = 1;
 export const DEFAULT_PAGE_SIZE = 10
 export const ROWS_PER_PAGE_OPTIONS = [10, 20, 50, 100]
 export const CONTRIBUTIONPLAN_CALCULATION_CONTRIBUTION_KEY = "contributionPlan.ContributionPlan.calculation"

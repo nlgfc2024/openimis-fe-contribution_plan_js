@@ -7,16 +7,13 @@ import {
     TextInput,
     FormattedMessage,
     PublishedComponent,
-    NumberInput,
     Contributions,
 } from "@openimis/fe-core";
 import { connect } from "react-redux";
 import { injectIntl } from "react-intl";
 import { withTheme, withStyles } from "@material-ui/core/styles";
 import {
-    EMPTY_PERIODICITY_VALUE,
-    MIN_PERIODICITY_VALUE,
-    MAX_PERIODICITY_VALUE,
+    DEFAULT_PAYMENT_PLAN_PERIODICITY,
     CONTRIBUTIONPLAN_CALCULATION_CONTRIBUTION_KEY,
     CONTRIBUTIONPLAN_CALCULATIONRULE_CONTRIBUTION_KEY,
     PAYMENTPLAN_CLASSNAME,
@@ -141,10 +138,6 @@ class PaymentPlanHeadPanel extends FormPanel {
             const objectBenefitPlan = typeof paymentPlan.productOrBenefitPlan === 'object' ? 
               paymentPlan.productOrBenefitPlan : JSON.parse(paymentPlan.productOrBenefitPlan || '{}');
             paymentPlan.benefitPlan = objectBenefitPlan;
-            if (paymentPlanType === 'benefitplan' || paymentPlanType === 'benefit plan') {
-                paymentPlan.periodicity = 1;
-                this.state.data.periodicity = paymentPlan.periodicity;
-            }
             return (
                 <Fragment>
                     <Grid container className={classes.tableTitle}>
@@ -258,23 +251,6 @@ class PaymentPlanHeadPanel extends FormPanel {
                                 type='EVERY_TYPE'
                             />
                         </Grid>
-                        {paymentPlanType !== 'benefitplan' && paymentPlanType !== 'benefit plan' && (
-                            <Grid item xs={GRID_ITEM_SIZE} className={classes.item}>
-                                <NumberInput
-                                    module="contributionPlan"
-                                    readOnly={readOnly}
-                                    label="periodicity"
-                                    required
-                                    /**
-                                    * @see min set to @see EMPTY_PERIODICITY_FILTER when filter unset to avoid @see NumberInput error message
-                                    */
-                                    min={!!paymentPlan.periodicity ? MIN_PERIODICITY_VALUE : EMPTY_PERIODICITY_VALUE}
-                                    max={MAX_PERIODICITY_VALUE}
-                                    value={!!paymentPlan.periodicity ? paymentPlan.periodicity : null}
-                                    onChange={(v) => this.updateAttribute("periodicity", v)}
-                                />
-                            </Grid>
-                        )}
                         <Grid item xs={GRID_ITEM_SIZE} className={classes.item}>
                             <PublishedComponent
                                 pubRef="core.DatePicker"
@@ -321,7 +297,7 @@ class PaymentPlanHeadPanel extends FormPanel {
                                 gridItemSize={GRID_ITEM_SIZE}
                                 setRequiredValid={setRequiredValid}
                                 setJsonExtValid={setJsonExtValid}
-                                periodicity={!!paymentPlan.periodicity ? paymentPlan.periodicity : null}
+                                periodicity={paymentPlan.periodicity || DEFAULT_PAYMENT_PLAN_PERIODICITY}
                             />
                         </Grid>
                     </Fragment>

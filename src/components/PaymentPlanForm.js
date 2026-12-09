@@ -17,7 +17,6 @@ import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import PaymentPlanHeadPanel from "./PaymentPlanHeadPanel";
 import { fetchPaymentPlan, clearPaymentPlan } from "../actions";
-import { MAX_PERIODICITY_VALUE, MIN_PERIODICITY_VALUE } from "../constants";
 import _ from "lodash";
 
 const styles = theme => ({
@@ -116,16 +115,10 @@ const PaymentPlanForm = ({
       !!paymentPlan.benefitPlanTypeName &&
       !!paymentPlan.calculation &&
       !!paymentPlan.benefitPlan &&
-      !!paymentPlan.periodicity &&
       !!paymentPlan.dateValidFrom
     ),
     [paymentPlan]
   );
-
-  const isPeriodicityValid = useCallback(() => {
-    let periodicityInt = parseInt(paymentPlan.periodicity);
-    return !!periodicityInt ? periodicityInt >= MIN_PERIODICITY_VALUE && periodicityInt <= MAX_PERIODICITY_VALUE : false;
-  }, [paymentPlan.periodicity]);
 
   const doesPaymentPlanChange = useCallback(() => {
     if (_.isEqual(propsPaymentPlan, paymentPlan)) {
@@ -136,10 +129,9 @@ const PaymentPlanForm = ({
 
   const canSave = useCallback(() =>
     !isMandatoryFieldsEmpty() &&
-    isPeriodicityValid() &&
     !!jsonExtValid &&
     doesPaymentPlanChange(),
-    [isMandatoryFieldsEmpty, isPeriodicityValid, jsonExtValid, doesPaymentPlanChange]
+    [isMandatoryFieldsEmpty, jsonExtValid, doesPaymentPlanChange]
   );
 
   const handleSave = useCallback((paymentPlan) => save(paymentPlan), [save]);
