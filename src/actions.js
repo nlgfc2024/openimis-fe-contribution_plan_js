@@ -8,7 +8,7 @@ import {
   graphqlWithVariables,
 } from "@openimis/fe-core";
 import { isBase64Encoded } from "./utils";
-import { PAYMENT_PLAN_TYPE } from "./constants";
+import { PAYMENT_PLAN_TYPE, DEFAULT_PAYMENT_PLAN_PERIODICITY } from "./constants";
 
 const CONTRIBUTIONPLAN_FULL_PROJECTION = (modulesManager) => [
   "id",
@@ -361,11 +361,7 @@ function formatPaymentPlanGQL(paymentPlan, isReplaceMutation = false) {
                 : `benefitPlanId: "${paymentPlan.benefitPlan.id}"`) 
               : ""
         }
-        ${
-          !!paymentPlan.periodicity
-            ? `periodicity: ${paymentPlan.periodicity}`
-            : ""
-        }
+        periodicity: ${paymentPlan.periodicity || DEFAULT_PAYMENT_PLAN_PERIODICITY}
         ${
           !!paymentPlan.dateValidFrom
             ? `dateValidFrom: "${dateTimeToDate(paymentPlan.dateValidFrom)}"`
