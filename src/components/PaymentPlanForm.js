@@ -17,6 +17,7 @@ import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
 import PaymentPlanHeadPanel from "./PaymentPlanHeadPanel";
 import { fetchPaymentPlan, clearPaymentPlan } from "../actions";
+import { getFixedPaymentPlanType } from "../utils";
 import _ from "lodash";
 
 const styles = theme => ({
@@ -59,7 +60,8 @@ const PaymentPlanForm = ({
       fetchPaymentPlan(modulesManager, paymentPlanId);
     } else {
       clearPaymentPlan();
-      setPaymentPlan({});
+      const fixedType = getFixedPaymentPlanType(modulesManager);
+      setPaymentPlan(fixedType ? { benefitPlanTypeName: fixedType } : {});
     }
   }, [paymentPlanId, modulesManager, fetchPaymentPlan, clearPaymentPlan]);
 
