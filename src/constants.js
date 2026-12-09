@@ -38,6 +38,9 @@ export const PAYMENT_PLAN_TYPE = {
 }
 
 export const PAYMENT_PLAN_TYPE_LIST = [PAYMENT_PLAN_TYPE.PRODUCT, PAYMENT_PLAN_TYPE.BENEFIT_PLAN]
+// Module config key: the payment plan type every new plan gets, with the type input locked.
+// Set it to null in the fe-contribution_plan config to let users choose the type.
+export const PAYMENT_PLAN_FIXED_TYPE_CONF = 'forms.paymentPlan.fixedType';
 export const EMPTY_STRING = " "
 
 export const CLEARED_STATE_FILTER = { field: "", filter: "", type: "", value: "" }
