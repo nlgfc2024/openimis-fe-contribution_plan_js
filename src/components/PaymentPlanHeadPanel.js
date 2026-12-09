@@ -256,7 +256,7 @@ class PaymentPlanHeadPanel extends FormPanel {
                                 pubRef="core.DatePicker"
                                 module="contributionPlan"
                                 readOnly={readOnly}
-                                label="dateValidFrom"
+                                label="paymentPlan.startDate"
                                 required
                                 value={!!paymentPlan.dateValidFrom ? paymentPlan.dateValidFrom : null}
                                 onChange={(v) => this.updateAttribute("dateValidFrom", v)}
@@ -267,7 +267,7 @@ class PaymentPlanHeadPanel extends FormPanel {
                                 pubRef="core.DatePicker"
                                 module="contributionPlan"
                                 readOnly={readOnly}
-                                label="dateValidTo"
+                                label="paymentPlan.endDate"
                                 value={!!paymentPlan.dateValidTo ? paymentPlan.dateValidTo : null}
                                 onChange={(v) => this.updateAttribute("dateValidTo", v)}
                             />

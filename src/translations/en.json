@@ -67,6 +67,8 @@
   "paymentPlan.periodicity": "Periodicity (no of months)",
   "paymentPlan.dateValidFrom": "Valid from",
   "paymentPlan.dateValidTo": "Valid to",
+  "paymentPlan.startDate": "Payment plan start date",
+  "paymentPlan.endDate": "Payment plan end date",
   "paymentPlan.isDeleted": "Show Deleted",
   "paymentPlan.emptyLabel": " ",
   "paymentPlan.any": "Any",
