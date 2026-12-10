@@ -5,6 +5,7 @@ import { Grid, FormControlLabel, Checkbox } from "@material-ui/core";
 import { withTheme, withStyles } from "@material-ui/core/styles";
 
 import {
+  SearchFilterOptions,
   withModulesManager,
   formatMessage,
   TextInput,
@@ -171,7 +172,7 @@ class ContributionPlanBundleFilter extends Component {
             }
           />
         </Grid>
-        <Grid item xs={3} className={classes.item}>
+        <SearchFilterOptions>
           <FormControlLabel
             control={
               <Checkbox
@@ -184,8 +185,6 @@ class ContributionPlanBundleFilter extends Component {
             }
             label={formatMessage(intl, "contributionPlan", "isDeleted")}
           />
-        </Grid>
-        <Grid item xs={2} className={classes.item}>
           <FormControlLabel
             control={
               <Checkbox
@@ -198,7 +197,7 @@ class ContributionPlanBundleFilter extends Component {
             }
             label={formatMessage(intl, "contributionPlan", "showHistory")}
           />
-        </Grid>
+        </SearchFilterOptions>
       </Grid>
     );
   }
