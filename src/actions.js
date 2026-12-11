@@ -61,7 +61,9 @@ const PAYMENTPLAN_FULL_PROJECTION = (modulesManager) => [
   "isDeleted",
 ];
 
-const PAYMENTPLAN_PICKER_PROJECTION = () => ["id", "code", "name", "benefitPlan"];
+// Keep keys in the order of the "contributionPlan.PaymentPlanPicker.projection" ref: the picker matches
+// the selected value against options by their JSON, so key order matters.
+const PAYMENTPLAN_PICKER_PROJECTION = () => ["id", "code", "name", "dateValidFrom", "dateValidTo", "benefitPlan"];
 
 function dateTimeToDate(date) {
   return date.split("T")[0];
